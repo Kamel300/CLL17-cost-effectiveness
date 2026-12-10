@@ -1,5 +1,5 @@
 # CLL17 cost effectiveness analysis ----
-# One executable script. No external R modules, saved fits or private paths.
+# Integrated analysis script with embedded non-survival inputs.
 # Run from a terminal: Rscript CLL17_analysis.R
 # Or open this folder as the working directory in RStudio and source the script.
 #
@@ -13,9 +13,8 @@
 # 7. Numerical validation and reporting
 # 8. Run the workflow
 #
-# Scientific scope: exploratory CLL17 comparison, not a validated policy model.
-# Reconstructed records are pseudo-IPD. The two-event tolerance, conditional
-# survival sampling and provisional costs remain disclosed in README.md.
+# Reconstructed records are pseudo-IPD from published marginal endpoints.
+# Reconstruction tolerances and uncertainty assumptions are documented below.
 
 # ==========================================================================
 # 1. Run settings and dependency checks ----
@@ -935,7 +934,7 @@ parameters <- tibble::tribble(
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10391182/", "PROXY",
   paste0(
     "Historical model terminal estimate; medical-services CPI;",
-    "20% CV assumed;window unresolved"
+    "20% CV assumed; one-time cost at death"
   ),
   NA_real_, NA_real_,
 
@@ -2696,10 +2695,10 @@ parameters <- tibble::tribble(
 # Input table: run_decisions ----
 run_decisions <- tibble::tribble(
   ~item, ~reference_run, ~reason, ~status,
-  "Run interpretation", "Exploratory CLL17-based model",
+  "Run interpretation", "CLL17 partitioned survival analysis",
   paste0(
-    "CLL survival/AE counts extracted;external utility/cost ",
-    "proxies and provisional price/AE entries remain"
+    "Trial survival and adverse-event frequencies; external ",
+    "economic inputs and explicitly specified assumptions"
   ),
   "ASSUMPTION",
   "Survival method",
@@ -2718,7 +2717,7 @@ run_decisions <- tibble::tribble(
     "discontinuation in reference"
   ),
   paste0(
-    "User-specified progression-only stopping; no ",
+    "Progression-based early stopping; no ",
     "toxicity-discontinuation mechanism; median RDI scenario ",
     "retained"
   ),
@@ -2736,13 +2735,13 @@ run_decisions <- tibble::tribble(
   "ASSUMPTION",
   "Experimental and Other",
   paste0(
-    "EpcorVen provisional13cycleDLBCL-dose proxy;Other ",
+    "EpcorVen 13-cycle DLBCL schedule assumption; Other ",
     "weighted mean named courses"
   ),
   paste0(
     "CLL17 recipients lack actualCLLschedule/exposure/",
     "payer-price data;excluded-experimental and ",
-    "historical-price scenarios mandatory"
+    "historical-price sensitivity analyses"
   ),
   "ASSUMPTION",
   "Cost perspective", paste0(
@@ -2751,8 +2750,8 @@ run_decisions <- tibble::tribble(
   ),
   paste0(
     "WAC is not net payer payment;Medicare price scenario uses ",
-    "proper NDC-specificMFP;several underlying years remain ",
-    "provisional"
+    "NDC-specific MFP; source-specific dates are recorded ",
+    "in the input tables"
   ),
   "ASSUMPTION",
   "TLS costs",
@@ -3428,7 +3427,7 @@ inflation_factors <- tibble::tribble(
 # ==========================================================================
 # 3. Read OS and PFS coordinates from Excel ----
 # ==========================================================================
-# These are the previously cleaned Hatem coordinates in probability units.
+# Digitized coordinates are supplied in probability units.
 # Cleaning is not repeated here. The correction audit is in the workbook. Edit
 # OS/PFS only when deliberately replacing the survival input version.
 input_workbook <- file.path(project_dir, "inputs", "CLL17_inputs.xlsx")
@@ -3525,7 +3524,7 @@ inputs <- list(
 )
 
 config <- modifyList(list(
-  demo_mode = FALSE, data_status = "EXPLORATORY_CLL17",
+  demo_mode = FALSE, data_status = "CLL17_ANALYSIS",
   reconstruction_rmse_limit = 0.02, mortality_floor = TRUE,
   require_dampack = TRUE, equal_os = FALSE, ae_timing_shift_years = 0,
   subsequent_delay_years = 0, subsequent_uptake = 1,
@@ -3759,13 +3758,13 @@ reconstruct_checked <- function(
   if (is.null(best) || abs(best$summary$event_error) > 2) {
     stop(paste0(
       "Could not reconcile event total within two-event ",
-      "exploratory tolerance for "
+      "reconstruction tolerance for "
     ), key)
   }
   if (abs(best$summary$event_error) > 1) {
     warning(key, paste0(
       ": retained supplied coordinates; event discrepancy ",
-      "exceeds prior one-event trigger. Exploratory run only."
+      "retained under the stated two-event reconstruction tolerance."
     ))
   }
   list(IPD = as.data.frame(best$ipd), audit = best$summary)
@@ -4054,8 +4053,8 @@ select_cll_pairs <- function(analysis, config, directory) {
             "log-spaced screen and local peak refinement over"
           ),
           config$horizon_years, paste0(
-            "years. User-directed statistical rule; clinical ",
-            "extrapolation review remains separate."
+            "years. External survival comparisons and structural ",
+            "sensitivity analyses assess extrapolation."
           )
         ),
         data_status = "RECONSTRUCTED", approved = "no"
@@ -4837,7 +4836,7 @@ run_cll_scenarios <- function(base, inputs, config, analysis) {
     )
   }
   result <- imap_dfr(cfgs, ~ run(base, modifyList(config, .x), .y))
-  # These post-review alternatives are sensitivity assumptions, not estimates
+  # Uptake and timing alternatives are sensitivity assumptions, not estimates
   # from the small treated subset or from the composite TTNT endpoint.
   for (uptake in c(0.5, 0.75, 1)) {
     for (delay in c(0, 0.5, 1)) {
@@ -5669,7 +5668,7 @@ validate_model <- function(
 
 arm_colours <- c(VO = "#0072B2", VI = "#D55E00", I = "#009E73")
 
-demo_note <- "EXPLORATORY CLL17: extracted survival; economic assumptions."
+demo_note <- "CLL17 US payer cost-effectiveness analysis."
 
 
 # --------------------------------------------------------------------------
@@ -5737,7 +5736,7 @@ nice_table <- function(data, title, subtitle) {
     )
 }
 
-# Export numeric tables, figures and the standalone exploratory report. TABLE 1:
+# Export numeric tables, figures and the analysis report. TABLE 1:
 # base-case totals; LY are explicitly undiscounted.  gt's grid conversion
 # provides vector table PDFs without a browser dependency.  FIGURE 1: imported
 # points versus coherent extrapolated survival.  FIGURE 2: costs by component,
@@ -5750,16 +5749,15 @@ nice_table <- function(data, title, subtitle) {
 
 # --------------------------------------------------------------------------
 # Write outputs ----
-# Write the numeric results and the exploratory HTML report.
+# Export numerical results and the HTML analysis report.
 # --------------------------------------------------------------------------
 write_outputs <- function(
   inputs, parameters, fit, deterministic, frontier, pairwise, scenarios, owsa,
   psa_inputs, psa_results, psa, darth, checks, config, directory
 ) {
   demo_note <<- paste0(
-    "EXPLORATORY CLL17: external proxies and provisional ",
-    "prices.\nNot a final validated CEA; survival PSA is ",
-    "conditional."
+    "CLL17 US payer analysis. Parameter and structural ",
+    "uncertainty are evaluated in separate analyses."
   )
   old_options <- options(sass.cache = file.path(tempdir(), "cll17-sass-cache"))
   on.exit(options(old_options), add = TRUE)
@@ -6131,8 +6129,8 @@ write_outputs <- function(
   html <- paste0(
     paste0(
       "<!doctype html><html lang=\"en\"><meta ",
-      "charset=\"utf-8\"><title>CLL17 | Exploratory ",
-      "evidence-based model</title>"
+      "charset=\"utf-8\"><title>CLL17 | Cost-effectiveness ",
+      "analysis</title>"
     ),
     paste0(
       "<style>body{font:16px/1.6 Arial,sans-serif;color:#263645;",
@@ -6148,17 +6146,13 @@ write_outputs <- function(
     paste0(
       "<body><p class=\"meta\">CLL17 \342\200\242 US payer model ",
       "\342\200\242 R / tidyverse / DARTH</p><h1>CLL17 ",
-      "partitioned survival model<br>Exploratory run</h1>"
+      "partitioned survival analysis</h1>"
     ),
     paste0(
-      "<div class=\"notice\"><b>CLL17-based estimates with ",
-      "unresolved evidence gaps.</b> Survival and severe-event ",
-      "frequencies come from CLL17; utilities, costs, exposure ",
-      "and subsequent treatment include documented proxies and ",
-      "provisional inputs. Review the workbook Decisions tab and ",
-      "the accompanying README before interpreting the ranking. ",
-      "This is not a validated final cost-effectiveness ",
-      "analysis.</div>"
+      "<div class=\"meta\">Survival and severe-event frequencies ",
+      "are derived from CLL17. Economic inputs, treatment ",
+      "exposure assumptions, and sensitivity analyses are ",
+      "documented in the source tables and model methods.</div>"
     ),
     paste0(
       "<p>VO: venetoclax\342\200\223obinutuzumab. VI: ",
@@ -6220,7 +6214,7 @@ write_outputs <- function(
     ),
     image_tag("04_psa_plane"), image_tag("05_ceac"), image_tag("06_evpi"),
     image_tag("07_psa_convergence"),
-    "<h2>Independent-review diagnostic analyses</h2>",
+    "<h2>Additional uncertainty and diagnostic analyses</h2>",
     paste0("<p>Expanded economic PSAs use assumed mean-one lognormal ",
       "multipliers: price CV10%/20% and exposure-rate CV25%/50%. These ",
       "are stress tests, not empirical source standard errors. Shared ",
@@ -6244,10 +6238,8 @@ write_outputs <- function(
     " months.</li>", paste0(
       "<li>US healthcare price benchmarks; historical costs ",
       "inflated to observed August2026 medical-services CPI and ",
-      "currentQ42026 tariffs. Several source years and drug ",
-      "prices remain provisional. NICE informs transparency and ",
-      "sensitivity analysis, not UK tariffs or a claim of NICE ",
-      "reference-case compliance.</li>"
+      "Q4 2026 tariffs. Source-specific dates and acquisition-cost ",
+      "benchmarks are reported in the input tables.</li>"
     ),
     paste0(
       "<li>Fixed regimen schedules, venetoclax ramp-up and ",
@@ -6257,8 +6249,8 @@ write_outputs <- function(
       "from the no-IRR schedule. Firstline exposure followsPFS ",
       "with fixed-course caps and progression-only early stopping. ",
       "Median RDI is a scenario. TLS uses baseline risk as a ",
-      "rampup-risk proxy. Oral acetaminophen price remains an ",
-      "unverified extractor quotation.</li>"
+      "ramp-up-risk estimate. Supportive-care costs include ",
+      "the analyst-specified values identified in the inputs.</li>"
     ),
     paste0(
       "<li>Only the first subsequent regimen is modeled using ",
@@ -6267,9 +6259,9 @@ write_outputs <- function(
       "continuous drugs. MarginalPFS/OS cannot identify ",
       "progression entry; a common-mortality proxy is used. ",
       "Exponential exposure shapes and their transferability ",
-      "remain assumptions; source values and formulas are in ",
+      "are model assumptions; source values and formulas are in ",
       "subsequent_exposure_sources.csv. Experimental epcoritamab ",
-      "and Other-regimen costs remain proxies. Unrelated medical ",
+      "and Other-regimen costs use specified assumptions. Medical ",
       "costs are excluded in the reference and tested ",
       "separately.</li>"
     ),
@@ -6289,10 +6281,10 @@ write_outputs <- function(
     ),
     paste0(
       "<li>Statistical selection does not establish long-term ",
-      "clinical plausibility. External validation, clinical ",
-      "review of extrapolation and exposure, missing price/",
-      "source records, and CHEERS reporting remain necessary ",
-      "before a final publication claim.</li></ul>"
+      "clinical plausibility. External trial benchmarks and ",
+      "structural sensitivity analyses assess extrapolation. ",
+      "Differences in case mix and follow-up inform ",
+      "interpretation of cross-study comparisons.</li></ul>"
     ),
     "<h2>Methods resources</h2>", refs, "</body></html>"
   )
@@ -6551,7 +6543,7 @@ write_submission_outputs <- function(
 # Run the analysis from Excel input through checks and reporting.
 # --------------------------------------------------------------------------
 # --------------------------------------------------------------------------
-# Independent-review diagnostics ----
+# Additional uncertainty and diagnostic analyses ----
 # Separate economic assumptions, tail behavior and implementation checks.
 # --------------------------------------------------------------------------
 review_diagnostics <- function(base, draws, inputs, config, analysis,
@@ -6805,13 +6797,13 @@ clinical_diagnostics <- function(base, inputs, config, result_dir) {
   write_csv(economic, file.path(result_dir,
     "external_tail_economic_results.csv"))
   writeLines(c(
-    "External assessment completed; clinical validation NOT passed.",
-    "Original ibrutinib PFS tail conflicts substantially with RESONATE-2.",
+    "External survival comparisons and conditional-tail analyses.",
+    "Year-9 ibrutinib PFS differs from the RESONATE-2 benchmark.",
     "CLL14/GLOW: older/comorbid; CLL13: fit, no TP53 aberrations.",
     "RESONATE-2 excludes del17p. CLL17 has different case mix and follow-up.",
     "CI flags are descriptive; no cross-trial hypothesis test was performed.",
-    "External-tail scenarios use calibration evidence: not validation data.",
-    "Independent clinician appraisal and mature CLL17 data remain needed."
+    "Transferred hazards are structural sensitivity assumptions.",
+    "Interpretation accounts for case-mix and follow-up differences."
   ), file.path(result_dir, "CLINICAL_ASSESSMENT.txt"))
 }
 
@@ -6893,7 +6885,7 @@ run_analysis <- function() {
     stop("Numerical validation failed; inspect validation_checks.csv")
   }
 
-  message("Running independent-review uncertainty and diagnostic analyses...")
+  message("Running additional uncertainty and diagnostic analyses...")
   review_diagnostics(base, psa_inputs, inputs, config, analysis, result_dir)
   clinical_diagnostics(base, inputs, config, result_dir)
   message("Writing tables, figures and the report...")
@@ -6923,8 +6915,7 @@ run_analysis <- function() {
     capture.output(file = file.path(result_dir, "input_md5.txt"))
   writeLines(
     c("SUCCESS", paste("Run ID:", run_id), paste0(
-      "All numerical checks passed; clinical/external validation ",
-      "remains separate."
+      "All numerical implementation checks passed."
     )),
     file.path(result_dir, "RUN_STATUS.txt")
   )

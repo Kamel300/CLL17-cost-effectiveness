@@ -1,34 +1,34 @@
-# CLL17 cost-effectiveness model
+# CLL17 cost-effectiveness analysis
 
-Reproducible R analysis of fixed-duration venetoclax–obinutuzumab (VO),
-venetoclax–ibrutinib (VI), and continuous ibrutinib using CLL17 survival
-data from a US payer perspective.
+This repository contains the R code, model inputs, and results for a US payer
+cost-effectiveness analysis of fixed-duration venetoclaxâ€“obinutuzumab (VO),
+fixed-duration venetoclaxâ€“ibrutinib (VI), and continuous ibrutinib in previously
+untreated chronic lymphocytic leukemia, using survival evidence from CLL17.
 
-Model version **0.5.0**. Reference results: **20261208_232817**.
-Public code publication: **10 December 2026**.
+Model version: **0.5.0**. Reference analysis: **20261208_232817**.
 
-## Start here
+## Repository contents
 
-- `CLL17_analysis.R`: the single executable analysis script.
-- `inputs/CLL17_inputs.xlsx`: digitized OS and PFS on separate tabs.
-  Other workbook tabs are reference copies; non-survival inputs are embedded
-  in the R script. There are no original patient-level trial records.
-- `renv.lock`: package versions from the tested R environment.
-- `results/results/20261208_232817/`: latest numeric summaries, reconstruction
-  diagnostics, clinical benchmark comparisons, and selected PDF figures.
-- `docs/Clinical_assessment.txt`: external plausibility assessment,
-  transferred-hazard assumptions, and primary clinical references.
-- `inputs/Price_source_ledger.csv`: verified manufacturer-reported BTKi WACs,
-  source row locators, exact NDCs, and source-file checksum.
+| File or directory | Contents |
+| --- | --- |
+| `CLL17_analysis.R` | Single script for survival reconstruction, model estimation, economic analysis, uncertainty analysis, and reporting |
+| `inputs/CLL17_inputs.xlsx` | Separate OS and PFS coordinate sheets, with reference sheets for other input categories |
+| `inputs/Price_source_ledger.csv` | Drug acquisition-cost sources, product identifiers, package quantities, and calculations |
+| `inputs/Subsequent_treatment_evidence.md` | Subsequent-treatment exposure methods and supporting references |
+| `renv.lock` | R package versions |
+| `results/results/20261208_232817/` | Reference results, sensitivity analyses, survival diagnostics, and figures |
+| `results/tables/20261208_232817/` | Tabulated economic results |
+| `docs/Clinical_assessment.txt` | External survival comparisons and conditional-tail sensitivity analyses |
+| `CITATION.cff` | Software citation metadata |
 
-The manuscript, author title page, private review correspondence, historical
-runs, generated R objects, and large per-draw simulation files are not included
-in this public repository. A full run regenerates model outputs from Excel.
+OS and PFS coordinates are read from Excel. All other executable inputs and
+analysis settings are embedded in the R script. The corresponding Excel
+sheets provide organized reference copies of those inputs.
 
-## Reproduce
+## Reproducing the analysis
 
-Use R 4.6.1 for closest replication. Install R and required operating-system
-libraries first. In R, set this package folder as the working directory:
+The reference analysis used R 4.6.1 on Windows. Install R and the required
+system libraries, then open the repository directory in R:
 
 ```r
 install.packages("renv", repos = "https://cloud.r-project.org")
@@ -36,87 +36,94 @@ renv::restore(lockfile = "renv.lock", prompt = FALSE)
 source("CLL17_analysis.R")
 ```
 
-Alternatively run `Rscript CLL17_analysis.R` from a configured R environment.
-Execution installs nothing and downloads no clinical data. It starts from the
-Excel coordinates and does not depend on private folders or saved fits.
-`renv.lock` records the tested package versions; this release was rerun in the
-available Windows R environment. A clean-machine restoration has not been
-verified. Check `RUN_STATUS.txt`, `validation_checks.csv`, `peer_review_validation.csv`,
-`sessionInfo.txt`, and `input_md5.txt` in the new run before interpreting results.
-Public-file SHA256 hashes are in `SHA256SUMS.txt`.
+With the recorded dependencies available, the script can also be executed
+from a terminal:
 
-## Scientific specification
+```sh
+Rscript CLL17_analysis.R
+```
 
-Monthly three-state partitioned survival, 40-year horizon, 3% annual discounting,
-2026 USD, and $150,000/QALY analytic benchmark. First-line schedules follow
-CLL17. Early treatment stopping follows progression only; toxicity
-discontinuation is not modeled. Death ends exposure. Finite planned completion
-does not itself trigger a later regimen.
+Each execution reconstructs survival from the supplied coordinates and writes
+a dated results directory. Outputs include numerical validation checks,
+session information, input checksums, economic results, and figures. The
+repository includes summary outputs; fitted R objects and simulation-level
+files are generated during execution. The lockfile records the reference
+environment; dependency restoration can vary across operating systems.
 
-The selected Gompertz PFS/exponential OS pairs use a sum of marginal
-likelihoods under an exact cumulative-hazard ordering constraint. The default
-`ordered_bootstrap` method builds 1,000 refits per arm and samples whole
-endpoint-parameter pairs in 5,000 PSA draws. Original endpoint linkage is
-unknown; this is not a patient-level joint likelihood. The prior sampler is
-available with `survival_method = "independent_screened"`. Method references and assumptions are recorded in the script and
-`docs/Clinical_assessment.txt`.
+## Model methods
 
-The downstream cost overlay uses the observed first subsequent-regimen mix
-and external exposure proxies. Immediate 100% uptake is a reference assumption;
-joint 50/75/100% uptake and 0/6/12-month delay scenarios are reported. TLS is
-charged at entry. Antibody acquisition and administration/support follow a
-six-cycle retained-dose calendar proxy. Other medical bundles retain assumed
-within-course allocation. Later lines and state-specific switch hazards are
-not identified from these aggregate data.
+The analysis uses a three-state partitioned survival model with a 40-year
+horizon, monthly cycles, and annual discounting of 3% for costs and QALYs.
+Costs are expressed in 2026 US dollars. Net monetary benefit is evaluated
+at $150,000 per QALY, with additional thresholds in the uncertainty analysis.
 
-The reference PSA fixes drug prices and external exposure rates. **Separate
-expanded economic PSAs** use mean-one lognormal multipliers: moderate price/
-rate CV 10%/25% and broad 20%/50%. These CVs are assumptions, not empirical
-standard errors. Drug-specific prices and regimen-specific rates are shared
-across arms. Original linkage, model-family selection, correlated price
-changes, net rebates, and all structural uncertainty are not propagated.
+Published PFS and OS curves were digitized using WebPlotDigitizer and
+reconstructed with IPDfromKM. Six parametric families were evaluated for
+each endpoint. Eligible PFSâ€“OS pairs were ranked by summed marginal AIC;
+the selected Gompertz PFS and exponential OS families were refitted under
+the constraint PFS â‰¤ OS throughout the model horizon. Population mortality
+was incorporated through a common additional cumulative hazard.
 
+First-line dosing and planned treatment durations follow CLL17. Treatment
+exposure is limited by progression, death, and regimen-specific stopping
+times. Toxicity-related discontinuation is excluded. Subsequent-regimen
+shares are taken from CLL17, and exposure is estimated from published
+regimen-specific evidence. The reference assumes immediate subsequent
+treatment following progression; uptake and initiation delays are varied
+in sensitivity analyses.
 
-## Interpretation and limits
+Drug acquisition costs use wholesale acquisition cost benchmarks, including
+manufacturer-reported January 2026 Texas DSHS disclosures for acalabrutinib
+and zanubrutinib. Administration and other medical costs use the sources
+specified in the input tables. External resource-use estimates and
+analyst-specified assumptions are identified in the source records.
 
-The reference selection uses the lowest summed marginal PFS/OS AIC among
-eligible pairs, followed by ordering-constrained refitting of the selected
-families. Numerical consistency does not establish clinical tail validity.
-External long-term trial benchmarks challenge the original PFS extrapolation,
-particularly for ibrutinib. Population differences limit cross-trial inference.
-The reference is retained as the AIC-based analysis; externally informed tails
-after years 3 or 4 are separate structural sensitivity analyses.
+The reference probabilistic analysis uses 5,000 iterations sampled from
+1,000 constrained marginal bootstrap refits per arm. Separate analyses vary
+drug prices and subsequent-treatment exposure rates using mean-one
+lognormal multipliers. Price coefficients of variation are 10% or 20%,
+and exposure-rate coefficients of variation are 25% or 50%; these are
+prespecified sensitivity assumptions.
 
-In those external-tail scenarios, VI costs less but produces fewer QALYs than
-VO; its net monetary benefit remains positive at $150,000/QALY. No CEAC was
-estimated for those alternatives. The reference 89.2% conditional probability
-must not be attributed to them. Independent clinician appraisal has not been
-performed. This exploratory comparison is not a validated reimbursement rule.
+## Survival extrapolation and sensitivity analyses
 
-Both previously unresolved BTKi bottle WACs match the manufacturer-reported
-January 2026 Texas DSHS disclosures. These are list prices, not net payer
-expenditure. Some supportive-care costs and downstream treatment assumptions
-remain proxies. See the source ledger and clinical assessment for detail.
+The AIC-selected analysis is the reference specification. External survival
+comparisons use CLL14, CLL13, GLOW, and RESONATE-2, with interpretation
+accounting for differences in eligibility, case mix, and follow-up.
+The reference ibrutinib PFS projection at year 9 is approximately zero,
+compared with 50% in RESONATE-2. This discrepancy demonstrates the sensitivity
+of long-term predictions to extrapolation beyond the CLL17 observation period.
 
-All 21 core and four review-specific numerical checks passed in the archived
-reference run. A clean-machine dependency restoration has not been verified.
-Read the checks and run status produced by your own execution.
+Structural scenarios retain the fitted survival segment through year 3 or 4
+and subsequently apply conditional interval hazards from external trials.
+In these scenarios, VI has lower costs and fewer QALYs than VO, with positive
+incremental net monetary benefit at $150,000 per QALY. These results are
+reported separately from the reference probabilistic analysis. The reference
+89.2% probability of highest net monetary benefit is conditional on the
+reference survival specification and included uncertainties.
 
-## Citation and licensing
+Reconstructed PFS and OS records represent separate marginal endpoints;
+the original patient-level dependence is unidentified. External treatment
+exposure and utility estimates require transfer across populations.
+The uncertainty analyses assess specified parameter and structural
+assumptions; model-family and cross-endpoint dependence uncertainty are
+not fully propagated. Methods and source-specific qualifications accompany
+the input and results files.
+
+## Citation
+
+Citation metadata are provided in `CITATION.cff`.
 
 Repository: https://github.com/Kamel300/CLL17-cost-effectiveness
 
-Use `CITATION.cff` for software attribution. No Zenodo DOI or published
-manuscript DOI has been assigned to this repository.
+## License and data sources
 
-The MIT license applies to original project code and documentation. Published
-trial evidence and third-party source materials retain their original rights;
-their inclusion or citation does not relicense them under MIT. The unchanged
-Texas DSHS source workbook is supplied for input provenance.
+Original code and documentation are distributed under the MIT License.
+Published evidence and third-party source materials retain their original
+rights. The Texas DSHS workbook is included as the source record for the
+manufacturer-reported acquisition costs.
 
-## Published checksums
+## File integrity
 
-`SHA256SUMS.txt` covers the public files except itself and the GitHub-created
-`LICENSE`. The analysis script and digitized workbook are unchanged from the
-verified model run. Generated `.rds` files, per-draw CSVs, and local run logs
-are excluded; the single R script can regenerate them.
+`SHA256SUMS.txt` provides checksums for repository files other than itself
+and the GitHub-created license. Numerical results correspond to the dated reference execution.

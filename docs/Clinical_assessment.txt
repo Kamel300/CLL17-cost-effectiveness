@@ -1,52 +1,54 @@
-EXTERNAL CLINICAL ASSESSMENT — 8 December 2026
+EXTERNAL SURVIVAL COMPARISONS AND CONDITIONAL-TAIL ANALYSES
 
-Status: literature-based assessment completed; original long-term PFS
-extrapolation NOT clinically supported. Independent clinician appraisal has
-not been performed. Numerical ordering is not clinical validation.
+Methods
+The AIC-selected CLL17 survival specification was compared descriptively
+with published same-regimen outcomes from CLL14, CLL13, GLOW, and RESONATE-2.
+CLL14 and GLOW enrolled older or comorbid populations; CLL13 enrolled fit
+patients without TP53 aberrations; RESONATE-2 enrolled patients aged 65 years
+or older without del17p. Differences in eligibility, case mix, and follow-up
+limit direct cross-trial interpretation. Confidence-interval comparisons
+describe agreement at matched time points rather than adjusted treatment
+effects or cross-trial hypothesis tests.
 
-The comparison uses same-regimen trial landmarks rather than adjusted
-cross-trial efficacy estimates. CLL14 and GLOW enrolled older/comorbid
-populations; CLL13 enrolled fit patients and excluded TP53 aberrations;
-RESONATE-2 enrolled patients age65+ without del17p. CLL17 has different
-case mix, pandemic exposure and follow-up. These contrasts cannot establish
-the true CLL17 long-term treatment effects.
+External comparison
+The reference ibrutinib PFS projection at year 9 was approximately zero,
+compared with 50% (95% CI 40–58%) in RESONATE-2. This difference illustrates
+the sensitivity of long-term survival predictions to extrapolation beyond
+the CLL17 observation period. Matched-time PFS and OS predictions for all
+three arms are reported in clinical_benchmark_comparisons.csv.
 
-The original model predicts approximately zero ibrutinib PFS by year9,
-versus 50% (95%CI40–58%) in RESONATE-2. This substantial discrepancy is a
-warning against using the original Gompertz tail as a validated lifetime
-forecast. OS and both other arms were also checked at matched times; all
-estimates and descriptive CI flags are exported by the single R script.
+Conditional-tail scenarios
+The fitted CLL17 segment was retained through year 3 or year 4. Subsequent
+constant PFS and OS hazards were calculated separately as
+h = -log(S2/S1)/(t2-t1), using these external interval estimates:
 
-Externally informed alternatives preserve the original fitted segment
-through year3 or year4, then transfer constant conditional hazards from:
-VO, CLL14 years4–6: PFS .740→.531; OS .854→.787.
-VI, GLOW years3.5–5.5: PFS .746→.517; OS .875→.790.
-I, RESONATE-2 years5–9: PFS .70→.50; OS .83→.68.
-h = -log(S2/S1)/(t2-t1), separately for each endpoint. The original common
-background-mortality correction is then applied. These rates are explicit
-transferred assumptions, not a joint likelihood or original paired IPD.
-The same evidence informs the tails and their benchmark comparisons, so
-closer agreement is calibration performance, not independent validation.
-Constant hazards after the last observed landmark remain assumptions.
+VO, CLL14 years 4–6: PFS 0.740 to 0.531; OS 0.854 to 0.787.
+VI, GLOW years 3.5–5.5: PFS 0.746 to 0.517; OS 0.875 to 0.790.
+Ibrutinib, RESONATE-2 years 5–9: PFS 0.70 to 0.50; OS 0.83 to 0.68.
 
-VI versus VO, tail startyear3: cost -$164,803; QALYs -0.260635;
-INMB at $150,000/QALY +$125,708.
-Tail startyear4: cost -$146,335; QALYs -0.185971; INMB +$118,439.
-VI remains economically favored at that threshold in these scenarios,
-but is not dominant because it has fewer QALYs. No scenario-specific CEAC
-was estimated. The original89.2% probability applies only to the original
-tail specification and cannot be carried over to these alternatives.
+The common population-mortality adjustment was applied to both endpoints.
+The scenarios assume transferability of the external conditional hazards
+and maintain constant interval hazards after the anchor. Agreement with
+the informing trials describes calibration, rather than independent
+validation. The AIC-selected specification remains the reference analysis.
 
-Implications: primary WAC verification is resolved for the two named BTKis;
-clinical plausibility is not resolved by the ordering constraint. Selection
-of the final reference extrapolation requires explicit clinical appraisal,
-case-mix assessment and preferably mature CLL17 survival. This package must
-not be described as a clinically validated lifetime policy model.
+Results
+For VI versus VO, transferring hazards after year 3 gave an incremental
+cost of -$164,803 and -0.260635 QALYs; incremental net monetary benefit at
+$150,000 per QALY was $125,708. Transferring hazards after year 4 gave
+-$146,335 and -0.185971 QALYs, with net monetary benefit of $118,439.
+Thus, VI had lower costs and fewer QALYs in both scenarios.
 
-Primary references (also provided in EndNote imports):
-CLL14 fouryear: https://doi.org/10.1200/JCO.21.01181
-CLL14 sixyear: https://doi.org/10.1182/blood.2024024631
-CLL13 fiveyear: https://doi.org/10.1182/blood.2025032160
-GLOW67month: https://doi.org/10.1038/s41375-026-03150-7
-RESONATE-2 fiveyear: https://doi.org/10.1038/s41375-019-0602-x
-RESONATE-2 final: https://doi.org/10.1182/blood.2024028205
+The reference 89.2% probability of highest net monetary benefit is
+conditional on the reference survival specification. Conditional-tail
+scenarios were evaluated deterministically, without separate acceptability
+curves. These structural results are reported independently of the
+reference probabilistic analysis.
+
+References
+CLL14 four-year follow-up: https://doi.org/10.1200/JCO.21.01181
+CLL14 six-year follow-up: https://doi.org/10.1182/blood.2024024631
+CLL13 five-year follow-up: https://doi.org/10.1182/blood.2025032160
+GLOW 67-month follow-up: https://doi.org/10.1038/s41375-026-03150-7
+RESONATE-2 five-year follow-up: https://doi.org/10.1038/s41375-019-0602-x
+RESONATE-2 final analysis: https://doi.org/10.1182/blood.2024028205

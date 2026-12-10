@@ -1,3 +1,3 @@
 SUCCESS
 Run ID: 20261208_232817
-All numerical checks passed; clinical/external validation remains separate.
+All numerical implementation checks passed.

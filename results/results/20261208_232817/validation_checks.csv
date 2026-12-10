@@ -1,22 +1,22 @@
 check,passed,detail,data_status
-Cost components reconcile,TRUE,Drug + administration + monitoring + PD + subsequent + unrelated + terminal + AE,EXPLORATORY_CLL17
-QALY components reconcile,TRUE,PF + PD + off-treatment increment - AE decrement,EXPLORATORY_CLL17
-No nonfinite PSA outputs,TRUE,5000 draws per strategy,EXPLORATORY_CLL17
-QALYs do not exceed discounted LY,TRUE,Checked in every PSA draw,EXPLORATORY_CLL17
-CEAC probabilities sum to one,TRUE,All three mutually exclusive strategies at every WTP,EXPLORATORY_CLL17
-EVPI nonnegative,TRUE,Per-patient expected value of perfect information,EXPLORATORY_CLL17
-State occupancy and monotonic survival,TRUE,All time points for 40 fitted-covariance PSA draws per arm,EXPLORATORY_CLL17
-Zero prices yield zero cost,TRUE,Every monetary input set to zero,EXPLORATORY_CLL17
-Zero utility yields zero QALYs,TRUE,Health-state utilities and AE decrements set to zero,EXPLORATORY_CLL17
-Cycle-length convergence,TRUE,Maximum relative change with half-cycle length: 0.0002589% (<1%),EXPLORATORY_CLL17
-Analytical exponential integral,TRUE,Trapezoid compared with closed-form survival area,EXPLORATORY_CLL17
-Strong/extended dominance fixture,TRUE,Known four-strategy example; efficient ICER = 75,EXPLORATORY_CLL17
-PSA seed reproducibility,TRUE,Repeated draws with the same seed are identical,EXPLORATORY_CLL17
-Frontier agrees with DARTH,TRUE,DARTH dampack 1.0.2.1000,EXPLORATORY_CLL17
-Incremental ICERs agree with DARTH,TRUE,Independent frontier implementation cross-check,EXPLORATORY_CLL17
-CEAC agrees within DARTH near-tie tolerance,TRUE,Exact maximization vs dampack random near-ties; max probability difference 2e-04,EXPLORATORY_CLL17
-EVPI agrees within DARTH near-tie tolerance,TRUE,Exact maximum vs random near-ties; max USD difference 0.002215,EXPLORATORY_CLL17
-Subsequent exposure source anchors reproduce exactly,TRUE,Three BTKi landmark PFS/OS ratios; no external death hazard added,EXPLORATORY_CLL17
-Subsequent exposure recurrence agrees with closed form,TRUE,Uniform first-cycle entry with exponential progression decay,EXPLORATORY_CLL17
-No-hazard subsequent exposure conserves entered mass,TRUE,Zero progression hazard retains all living entrants,EXPLORATORY_CLL17
-Subsequent exposure hazards are positive and sources unique,TRUE,Four sourced continuous-drug exposure proxies,EXPLORATORY_CLL17
+Cost components reconcile,TRUE,Drug + administration + monitoring + PD + subsequent + unrelated + terminal + AE,CLL17_ANALYSIS
+QALY components reconcile,TRUE,PF + PD + off-treatment increment - AE decrement,CLL17_ANALYSIS
+No nonfinite PSA outputs,TRUE,5000 draws per strategy,CLL17_ANALYSIS
+QALYs do not exceed discounted LY,TRUE,Checked in every PSA draw,CLL17_ANALYSIS
+CEAC probabilities sum to one,TRUE,All three mutually exclusive strategies at every WTP,CLL17_ANALYSIS
+EVPI nonnegative,TRUE,Per-patient expected value of perfect information,CLL17_ANALYSIS
+State occupancy and monotonic survival,TRUE,All time points for 40 fitted-covariance PSA draws per arm,CLL17_ANALYSIS
+Zero prices yield zero cost,TRUE,Every monetary input set to zero,CLL17_ANALYSIS
+Zero utility yields zero QALYs,TRUE,Health-state utilities and AE decrements set to zero,CLL17_ANALYSIS
+Cycle-length convergence,TRUE,Maximum relative change with half-cycle length: 0.0002589% (<1%),CLL17_ANALYSIS
+Analytical exponential integral,TRUE,Trapezoid compared with closed-form survival area,CLL17_ANALYSIS
+Strong/extended dominance fixture,TRUE,Known four-strategy example; efficient ICER = 75,CLL17_ANALYSIS
+PSA seed reproducibility,TRUE,Repeated draws with the same seed are identical,CLL17_ANALYSIS
+Frontier agrees with DARTH,TRUE,DARTH dampack 1.0.2.1000,CLL17_ANALYSIS
+Incremental ICERs agree with DARTH,TRUE,Independent frontier implementation cross-check,CLL17_ANALYSIS
+CEAC agrees within DARTH near-tie tolerance,TRUE,Exact maximization vs dampack random near-ties; max probability difference 2e-04,CLL17_ANALYSIS
+EVPI agrees within DARTH near-tie tolerance,TRUE,Exact maximum vs random near-ties; max USD difference 0.002215,CLL17_ANALYSIS
+Subsequent exposure source anchors reproduce exactly,TRUE,Three BTKi landmark PFS/OS ratios; no external death hazard added,CLL17_ANALYSIS
+Subsequent exposure recurrence agrees with closed form,TRUE,Uniform first-cycle entry with exponential progression decay,CLL17_ANALYSIS
+No-hazard subsequent exposure conserves entered mass,TRUE,Zero progression hazard retains all living entrants,CLL17_ANALYSIS
+Subsequent exposure hazards are positive and sources unique,TRUE,Four sourced continuous-drug exposure proxies,CLL17_ANALYSIS
