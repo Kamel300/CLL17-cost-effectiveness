@@ -1,0 +1,17 @@
+# Submission documents are handled separately from the public model repository.
+/manuscript/
+
+# R objects, package libraries and local session files are regenerated.
+*.rds
+*.RData
+*.Rhistory
+.Rproj.user/
+renv/library/
+renv/staging/
+renv/cache/
+**/input_md5.txt
+**/survival_draw_progress.csv
+*.inspect.ndjson
+~$*
+.DS_Store
+Thumbs.db

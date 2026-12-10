@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite this software when using these materials."
+title: "CLL17 cost effectiveness model"
+type: software
+version: "0.5.0"
+date-released: "2026-12-08"
+authors:
+  - family-names: "Kamel"
+    given-names: "Ahmed Mostafa Ahmed"
+  - family-names: "Alfayoumi"
+    given-names: "Ibrahim"
+  - family-names: "Hussien"
+    given-names: "Hatem"
+  - family-names: "Ezeja"
+    given-names: "Lotanna"
+  - family-names: "Khatiwada"
+    given-names: "Asmita Priyadarshini"
+abstract: "Exploratory US payer cost effectiveness analysis of venetoclax combinations and continuous ibrutinib using reconstructed CLL17 survival."
+keywords:
+  - chronic lymphocytic leukemia
+  - cost effectiveness
+  - survival reconstruction
+  - CLL17
+
+repository-code: "https://github.com/Kamel300/CLL17-cost-effectiveness"
+url: "https://github.com/Kamel300/CLL17-cost-effectiveness"
+license: MIT

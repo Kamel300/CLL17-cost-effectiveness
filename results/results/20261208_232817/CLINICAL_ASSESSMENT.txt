@@ -1,0 +1,7 @@
+External assessment completed; clinical validation NOT passed.
+Original ibrutinib PFS tail conflicts substantially with RESONATE-2.
+CLL14/GLOW: older/comorbid; CLL13: fit, no TP53 aberrations.
+RESONATE-2 excludes del17p. CLL17 has different case mix and follow-up.
+CI flags are descriptive; no cross-trial hypothesis test was performed.
+External-tail scenarios use calibration evidence: not validation data.
+Independent clinician appraisal and mature CLL17 data remain needed.

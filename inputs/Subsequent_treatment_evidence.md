@@ -1,0 +1,24 @@
+# Subsequent treatment evidence and modeling choices
+
+The randomized first-line schedules and observed subsequent-regimen shares remain from CLL17. Progression is the only modeled early treatment-stopping event; there is no toxicity-discontinuation mechanism. Fixed first-line courses retain their planned limits. Death ends exposure through the model's OS curves.
+
+The reference no longer applies the same 36-month stopping point to continuous subsequent drugs. The original quantity basis remains in the input table to normalize annual acquisition costs and reproduce the legacy scenario. It does not set reference exposure duration.
+
+| Subsequent drug | Reported source value | Reference exposure proxy | Source location |
+| --- | --- | --- | --- |
+| Ibrutinib | 36-month PFS 54.4%; OS 79.7% | Exponential conditional occupancy rate 0.127302/year | ALPINE final comparative analysis, Results and Figure 2A/E; [Brown et al., 2024](https://doi.org/10.1182/blood.2024024667) |
+| Zanubrutinib | 36-month PFS 65.4%; OS 82.6% | Rate 0.077829/year | Same ALPINE analysis, overall population, not the high-risk subgroup |
+| Acalabrutinib | 42-month PFS 62%; OS 78% | Rate 0.065593/year | ASCEND final analysis, abstract and efficacy results; [Ghia et al., 2022](https://doi.org/10.1097/HS9.0000000000000801) |
+| Venetoclax monotherapy | Overall median time to progression 28.3 months; 95% CI 23.4–32.6 | Exponential TTP rate 0.293914/year | VENICE-1, Results, printed page 469; [Kater et al., 2024](https://doi.org/10.1016/S1470-2045(24)00070-6) |
+
+BTKi proxy rate = −log(PFS/OS)/(landmark months/12). Venetoclax rate = log(2)/(28.3/12). Values are stored at full precision in the script and workbook. The VENICE-1 TTP anchor is distinct from its PFS estimate despite the coincident median; the TTP endpoint runs from first dose to progression. A median is not treated as a mean duration or fixed stopping point.
+
+PFS/OS is a conditional occupancy ratio, not an identified cause-specific progression hazard. Exponential extrapolation, the common-mortality approximation, and transferring these external R/R populations to CLL17 sequences are assumptions. The modeled CLL17 OS multiplier supplies mortality once; external death hazards are not added again. The external rates change costs only, not first-line survival or QALYs. They are fixed within reference PSA, varied by0.5× and2× in structural scenarios, and sampled through explicit mean-one lognormal multipliers in separate moderate/broad economic PSAs. Rate CVs25%/50% and price CVs10%/20% are sensitivity assumptions rather than empirically estimated standard errors. No new second-line KM digitization or pseudo-IPD reconstruction is claimed.
+
+Fixed subsequent courses retain their existing schedules and dose-equivalent quantities. For every regimen, TLS is charged once at entry. Antibody acquisition and its administration/support follow the same retained six-cycle dose calendar proxy, with offsets0/7/14/28/56/84/112/140days. Oral exposure follows its continuous decay or finite window; other medical/epcoritamab bundles retain explicit uniform within-course allocation. Unknown Other regimens and experimental epcoritamab retain their explicitly labeled proxies; this revision does not validate those schedules or prices. Only the first subsequent regimen is costed. Entry uses positive declines in PFS/OS as a common-mortality proxy, with immediate100% uptake in the reference and joint50/75/100% uptake by0/6/12month delay scenarios. CLL17 TTNT includes death and has different censoring from PFS; it cannot directly identify treatment uptake. Treated/progressed count ratios were not used as eventual uptake estimates.
+
+Published methodological precedents use TTNT where available, literature-based subsequent exposure, and sensitivity analyses: [US VO model, 2021](https://doi.org/10.18553/jmcp.2021.27.11.1532), [Canadian VO model, 2023](https://doi.org/10.1007/s41669-022-00375-x), and [Canadian fit-patient VO model, online 2025](https://doi.org/10.1007/s41669-025-00610-1). These studies support the approach, but do not validate this model's particular external transfers or exponential specification.
+
+The script exports the source values as `subsequent_exposure_sources.csv`. The workbook's `Subsequent_exposure` tab and Supplementary Table S9 show the same values. Native EndNote import records include all three primary clinical sources.
+
+New diagnostics export unweighted exposure-proxy means and modeled discounted/undiscounted exposure both before and after regimen-share weighting. The fitted conditional-ratio proxies imply means15.25years for acalabrutinib,12.85for zanubrutinib and7.86for ibrutinib before CLL17 mortality. These means are assumptions, not observed time on treatment. No later-line benefit is added to first-line survival. See Supplementary Tables S10–S16 and the independent-review response.

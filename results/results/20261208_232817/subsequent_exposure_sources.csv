@@ -1,0 +1,10 @@
+regimen,trial,landmark_months,pfs,os,source,location,note,hazard_per_year,data_status,run_status
+Ibrutinib,ALPINE,36,0.544,0.797,https://doi.org/10.1182/blood.2024024667,Results and Figure 2A/E,"R/R CLL; exponential PFS/OS ratio is a conditional exposure
+    proxy, not observed TTP or mean ToT.",0.12730181064475746,PROXY,EXPLORATORY_CLL17
+Zanubrutinib,ALPINE,36,0.654,0.826,https://doi.org/10.1182/blood.2024024667,Results and Figure 2A/E,"R/R CLL; use overall population, not del17p subgroup; no modeled
+    toxicity discontinuation.",0.07782914068792644,PROXY,EXPLORATORY_CLL17
+Acalabrutinib,ASCEND,42,0.62,0.78,https://doi.org/10.1097/HS9.0000000000000801,Abstract and efficacy results,"R/R CLL; constant conditional progression hazard derived
+    from PFS and OS landmarks.",0.06559269761271436,PROXY,EXPLORATORY_CLL17
+Venetoclax,VENICE-1,28.3,NA,NA,https://doi.org/10.1016/S1470-2045(24)00070-6,"Results: overall time to progression,
+    median 28.3 months (95% CI 23.4-32.6)","Overall-cohort median TTP, not mean duration.
+    Exponential TTP proxy transferred to all arms; subgroup applicability uncertain.",0.29391399882400504,PROXY,EXPLORATORY_CLL17

@@ -1,0 +1,8 @@
+PRIMARY PRICE VERIFICATION — 8 December 2026
+
+Both previously unresolved BTKi pack prices match the manufacturer-reported 1 January 2026 WAC disclosures published by Texas DSHS. These are list prices, not net payer prices; manufacturer reporting does not constitute a DSHS audit. No numerical input changed.
+
+Calquence: NDC11 00310351260; 60 x 100 mg; $16,304.03/30 days. FDA label section16 confirms the bottle: https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/216387s005lbl.pdf
+Brukinsa: NDC11 72579012201 (label 72579-122-01); 60 x 160 mg; $16,673/30 days. Manufacturer pack mapping: https://mybeonesupport.com/brukinsa/hcp/product-ordering/
+
+Row locators and source SHA256 appear in Price_source_ledger.csv. This resolves the two named primary WAC verifications; it does not verify net prices or unrelated provisional TLS/COVID/supportive costs.

@@ -1,0 +1,4 @@
+strategy,cost,effect,status,incremental_cost,incremental_qaly,icer,comparator,run_status
+VO,1016701.1030443768,9.386876092126357,Strongly dominated,NA,NA,NA,NA,EXPLORATORY_CLL17
+I,988787.9492791368,9.583580176636186,Strongly dominated,NA,NA,NA,NA,EXPLORATORY_CLL17
+VI,813613.7548669266,9.626414506644458,Reference,NA,NA,NA,NA,EXPLORATORY_CLL17

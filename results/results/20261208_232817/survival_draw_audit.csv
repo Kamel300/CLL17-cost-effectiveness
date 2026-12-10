@@ -1,0 +1,2 @@
+proposed,accepted,rejected,rejection_fraction,retained,review_trigger,review_trigger_exceeded,method
+5000,5000,0,0,5000,NA,FALSE,Constrained marginal bootstrap refits; entire PFS/OS pair sampled together; original patient dependence not recovered

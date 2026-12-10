@@ -1,0 +1,5 @@
+check,passed
+Entry costs persist when death prevents later scheduled doses,TRUE
+Scheduled entry mass conserves interior dose count,TRUE
+Draw-specific exposure rates reproduce scalar recurrence,TRUE
+Terminal censor variants preserve source risk counts,TRUE

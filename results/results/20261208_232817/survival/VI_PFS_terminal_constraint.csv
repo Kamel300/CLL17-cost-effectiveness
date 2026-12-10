@@ -1,0 +1,2 @@
+strategy,endpoint,time_months,n_at_risk,source,status
+VI,PFS,47.018551484918696,1,CLL17 Figure1 caption: only one patient remained at risk at final event,Source-derived preterminal constraint
